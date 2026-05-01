@@ -1,0 +1,16 @@
+FROM node:18-alpine
+
+WORKDIR /opt/excalidraw-room
+
+COPY package.json yarn.lock ./
+RUN yarn install --frozen-lockfile --production=true
+
+COPY public ./public
+COPY dist ./dist
+
+ENV NODE_ENV=production
+ENV PORT=3002
+
+EXPOSE 3002
+
+CMD ["node", "dist/index.js"]
